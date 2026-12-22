@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaintShiba Navbar</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-black">
+
+    <nav class="w-full bg-[#080605] border-b border-white/10">
+
+        <div class="max-w-[1200px] mx-auto px-5 h-[60px] flex items-center justify-between">
+
+            <a href="#" class="text-white text-[20px] font-semibold">
+                Saint<span class="text-[#F58200]">Shiba</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7">
+
+                <a href="#" class="text-white text-[12px] hover:text-[#F58200] transition-colors">Home</a>
+
+                <a href="#" class="text-white text-[12px] hover:text-[#F58200] transition-colors">About</a>
+
+                <a href="#" class="text-white text-[12px] hover:text-[#F58200] transition-colors">Tokenomics</a>
+
+                <a href="#" class="text-white text-[12px] hover:text-[#F58200] transition-colors">How to buy</a>
+
+                <a href="#" class="text-white text-[12px] hover:text-[#F58200] transition-colors">FAQ</a>
+
+                <button class="bg-gradient-to-r from-[#FFB000] to-[#F36B00] text-white text-[12px] px-5 py-2 rounded-full cursor-pointer hover:opacity-80 transition-all duration-300">
+                    Connect Wallet
+                </button>
+
+            </div>
+
+            <button id="menuBtn" class="md:hidden text-white text-2xl cursor-pointer">
+                ☰
+            </button>
+
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-[#080605] px-5 pb-5">
+
+            <div class="flex flex-col gap-5 pt-4 items-center justify-center ">
+
+                <a href="#" class="text-white text-sm">Home</a>
+
+                <a href="#" class="text-white text-sm">About</a>
+
+                <a href="#" class="text-white text-sm">Tokenomics</a>
+
+                <a href="#" class="text-white text-sm">How to buy</a>
+
+                <a href="#" class="text-white text-sm">FAQ</a>
+
+                <button class="bg-gradient-to-r from-[#FFB000] to-[#F36B00] text-white text-sm px-5 py-2 rounded-full w-fit">
+                    Connect Wallet
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <script>
+
+        let menuBtn = document.querySelector("#menuBtn");
+
+        let mobileMenu = document.querySelector("#mobileMenu");
+
+        menuBtn.addEventListener("click", function() {
+
+            mobileMenu.classList.toggle("hidden");
+
+        });
+
+    </script>
+
+</body>
+</html>
