@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+     <link rel="icon" type="image/png"
+        href="https://img.magnific.com/free-vector/colorful-letter-gradient-logo-design_474888-2309.jpg?semt=ais_hybrid&w=740&q=80">
+
+    <title>Progress-bar</title>
+
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 400px;
+            text-align: center;
+        }
+
+        .progress {
+            width: 100%;
+            height: 25px;
+            background-color: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .bar {
+            width: 0%;
+            height: 100%;
+            background-color: #2196f3;
+            transition: width 0.2s;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h3 {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>File Download</h2>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <h3 id="percentage">0%</h3>
+
+        <p id="status">Waiting for download...</p>
+
+        <br>
+
+        <button id="btn">Download</button>
+
+    </div>
+
+    <script>
+
+        let bar = document.querySelector("#bar");
+        let percentage = document.querySelector("#percentage");
+        let status = document.querySelector("#status");
+        let btn = document.querySelector("#btn");
+
+        let count = 0;
+
+        btn.addEventListener("click", function() {
+
+            count = 0;
+            btn.disabled = true;
+
+            status.innerHTML = "Downloading...";
+
+            let abc = setInterval(function() {
+
+                if(count >= 100) {
+
+                    clearInterval(abc);
+
+                    status.innerHTML = "Download Completed!";
+                    btn.disabled = false;
+                    btn.innerHTML = "Download Again";
+
+                }
+                else {
+
+                    count++;
+
+                    bar.style.width = count + "%";
+
+                    percentage.innerHTML = "Downloading " + count + "%";
+
+                }
+
+            }, 50);
+
+        });
+
+    </script>
+
+</body>
+</html>
